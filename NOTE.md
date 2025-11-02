@@ -12,3 +12,19 @@ The php.ini used by your command-line PHP is: /usr/local/etc/php/conf.d/docker-p
     Now trying to download from source
 
 上記のエラーが発生しました。
+
+zipをインストールして解決。
+
+```sh
+laravel new example-app
+```
+
+```log
+composer: command not found
+```
+
+なぜかパスが通ってないので追加。
+
+```sh
+PATH=~/.composer/vendor/laravel/installer/bin:$PATH
+```

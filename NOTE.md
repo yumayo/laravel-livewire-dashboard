@@ -93,3 +93,9 @@ https://livewire.laravel.com/docs/3.x/quickstart
 ```sh
 composer require livewire/livewire
 ```
+
+ファイルを2つ追加するらしい
+
+```sh
+php artisan make:livewire counter
+```

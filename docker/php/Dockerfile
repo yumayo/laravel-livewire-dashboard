@@ -43,4 +43,4 @@ npm install -g npm \
 "
 RUN echo 'export PATH="$HOME/.nvm/versions/node/$(node --version)/bin:$PATH"' >> /home/ubuntu/.bashrc
 
-WORKDIR /workspace
+WORKDIR /workspace/example-app

@@ -6,7 +6,7 @@ services:
     environment:
       - PHP_CLI_SERVER_WORKERS=--no-reload
     volumes:
-      - ./example-app:/workspace/app
+      - ./example-app:/workspace/example-app
     ports:
       - 5173:5173
       - 8000:8000

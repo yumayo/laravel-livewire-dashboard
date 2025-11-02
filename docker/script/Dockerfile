@@ -32,4 +32,15 @@ WORKDIR /tmp
 # https://getcomposer.org/doc/00-intro.md#docker-image
 COPY --from=composer/composer:latest-bin /composer /usr/bin/composer
 
+# Install Node.js
+USER ubuntu
+RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+RUN bash -c "source $HOME/.nvm/nvm.sh && \
+nvm install 24 && \
+nvm use 24 && \
+nvm alias default 24 && \
+npm install -g npm \
+"
+RUN echo 'export PATH="$HOME/.nvm/versions/node/$(node --version)/bin:$PATH"' >> /home/ubuntu/.bashrc
+
 WORKDIR /workspace

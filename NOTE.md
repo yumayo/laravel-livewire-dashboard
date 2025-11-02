@@ -28,3 +28,12 @@ composer: command not found
 ```sh
 PATH=~/.composer/vendor/laravel/installer/bin:$PATH
 ```
+
+```sh
+cd example-app
+npm install && npm run build
+composer run dev
+```
+
+npm使うのか。
+nvmでnode.jsをインストールしました。

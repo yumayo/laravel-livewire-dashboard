@@ -82,3 +82,5 @@ composer run dev
 PHP_CLI_SERVER_WORKERSに--no-reloadを設定するといいらしいです。
 
 pcntlも入れないと動かないようです。
+
+あと、127.0.0.1でしか受け付けていないので、0.0.0.0を受け付けるようにします。

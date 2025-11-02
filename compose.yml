@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
+    environment:
+      - PHP_CLI_SERVER_WORKERS=--no-reload
     volumes:
       - ./example-app:/workspace/app
     ports:

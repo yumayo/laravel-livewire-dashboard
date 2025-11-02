@@ -37,3 +37,46 @@ composer run dev
 
 npm使うのか。
 nvmでnode.jsをインストールしました。
+
+```sh
+composer run dev
+```
+
+```log
+> Composer\Config::disableProcessTimeout
+> npx concurrently -c "#93c5fd,#c4b5fd,#fb7185,#fdba74" "php artisan serve" "php artisan queue:listen --tries=1" "php artisan pail --timeout=0" "npm run dev" --names=server,queue,logs,vite --kill-others
+[vite] 
+[vite] > dev
+[vite] > vite
+[vite] 
+[server] 
+[server]    WARN  Unable to respect the `PHP_CLI_SERVER_WORKERS` environment variable without the `--no-reload` flag. Only creating a single server.  
+[server] 
+[queue] 
+[queue]    INFO  Processing jobs from the [default] queue.  
+[queue] 
+[logs] 
+[logs]    RuntimeException 
+[logs] 
+[logs]   The [pcntl] extension is required to run Pail.
+[logs] 
+[logs]   at vendor/laravel/pail/src/Guards/EnsurePcntlIsAvailable.php:15
+[logs]      11▕      */
+[logs]      12▕     public static function check(): void
+[logs]      13▕     {
+[logs]      14▕         if (! function_exists('pcntl_fork')) {
+[logs]   ➜  15▕             throw new RuntimeException('The [pcntl] extension is required to run Pail.');
+[logs]      16▕         }
+[logs]      17▕     }
+[logs]      18▕ }
+[logs]      19▕
+[logs] 
+[logs]       +14 vendor frames 
+[logs] 
+[logs]   15  artisan:16
+[logs]       Illuminate\Foundation\Application::handleCommand(Object(Symfony\Component\Console\Input\ArgvInput))
+[logs] 
+[logs] php artisan pail --timeout=0 exited with code 1
+```
+
+PHP_CLI_SERVER_WORKERSに--no-reloadを設定するといいらしいです。

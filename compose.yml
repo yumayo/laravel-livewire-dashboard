@@ -1,4 +1,15 @@
 services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    volumes:
+      - ./example-app:/workspace/app
+    ports:
+      - 5173:5173
+      - 8000:8000
+    tty: true
+    stop_grace_period: 0s
   script:
     build:
       context: .

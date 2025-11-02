@@ -99,3 +99,23 @@ composer require livewire/livewire
 ```sh
 php artisan make:livewire counter
 ```
+
+チュートリアルに従ってファイルに書いていく
+
+app/Livewire/Counter.php
+resources/views/livewire/counter.blade.php
+routes/web.php
+
+```sh
+php artisan livewire:layout
+```
+
+```log
+View already exists: resources/views/components/layouts/app.blade.php
+```
+
+すでにあるらしい
+
+resources/views/components/layouts/app.blade.php
+
+テンプレートが必要みたいなので追加しました。

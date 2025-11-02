@@ -5,8 +5,8 @@ RUN apt-get upgrade -y
 
 RUN apt-get install -y sudo vim locales git curl wget iputils-ping iptables ipset dnsutils jq iproute2 procps unzip libzip-dev
 
-# PHPの拡張機能を有効化 (zip)
-RUN docker-php-ext-install zip
+# PHPの拡張機能を有効化 (zip, pcntl)
+RUN docker-php-ext-install zip pcntl
 
 # dockerコンテナ内で日本語が入力できないため設定します。
 RUN locale-gen ja_JP.UTF-8
@@ -43,4 +43,4 @@ npm install -g npm \
 "
 RUN echo 'export PATH="$HOME/.nvm/versions/node/$(node --version)/bin:$PATH"' >> /home/ubuntu/.bashrc
 
-WORKDIR /workspace/app
+WORKDIR /workspace
